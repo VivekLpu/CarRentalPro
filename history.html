@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking History | CarRentalPro</title>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="preloader">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <a class="navbar-brand" href="index.html">CarRentalPro</a>
+    </nav>
+
+    <div class="container my-5">
+      <h2 class="text-center mb-4">Latest Booking</h2>
+      <div id="bookingHistory" class="card p-4 shadow"></div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3">
+      <p>&copy; 2025 CarRentalPro | Designed by Vivek Kumar</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      const data = JSON.parse(localStorage.getItem("latestBooking"));
+
+      if (data) {
+        $("#bookingHistory").html(`
+        <h5>Car: ${data.car}</h5>
+        <p><strong>Name:</strong> ${data.fullname}</p>
+        <p><strong>Email:</strong> ${data.email}</p>
+        <p><strong>Pick-up:</strong> ${data.pickup}</p>
+        <p><strong>Drop-off:</strong> ${data.dropoff}</p>
+        <p><strong>Location:</strong> ${data.location}</p>
+      `);
+      } else {
+        $("#bookingHistory").html("<p>No recent booking found.</p>");
+      }
+    </script>
+    <script>
+      $(window).on("load", function () {
+        $("#preloader").fadeOut("slow");
+      });
+    </script>
+  </body>
+</html>
